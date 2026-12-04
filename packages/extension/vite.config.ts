@@ -1,4 +1,5 @@
 import { build, defineConfig, type Plugin } from "vite";
+import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -68,7 +69,7 @@ export default defineConfig(() => {
   const target = browserTarget();
   const outDir = target === "firefox" ? "dist-firefox-build" : "dist-build";
   return {
-    plugins: [react(), classicContentScripts(target, resolve(here, outDir))],
+    plugins: [tailwindcss(), react(), classicContentScripts(target, resolve(here, outDir))],
     define: buildFlags(target),
     resolve: {
       // Chromium runs the engine in the offscreen document. Its service worker
