@@ -23,9 +23,9 @@ interface MP4BoxInfo {
 }
 
 export async function probeInitSegment(bytes: Uint8Array): Promise<InitProbeResult> {
-  const { default: MP4Box } = await import("mp4box");
+  const { createFile } = await import("mp4box");
   return new Promise(resolve => {
-    const mp4 = MP4Box.createFile();
+    const mp4 = createFile();
     let resolved = false;
 
     mp4.onReady = (info: unknown) => {

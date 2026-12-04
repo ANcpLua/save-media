@@ -1,12 +1,19 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0e1b26;
+  --color-surface: #18242e;
+  --color-surface-2: #22323d;
+  --color-line: #28343f;
+  --color-muted: #9fb2be;
+  --color-accent: #f5a623;
+}
 
 html, body, #root {
   width: 380px;
   min-height: 300px;
   max-height: 600px;
-  background: theme('colors.ink');
+  background: var(--color-ink);
   color: #eef3f6;
   font: 13px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
   overflow-y: auto;
