@@ -1,17 +1,17 @@
 # Repository ownership
 
-The owner supplies product outcomes, feedback, and evidence from real use.
+The human supplies product outcomes, feedback, and evidence from real use.
 Agents share ownership of delivery. Investigate the code and running product,
 choose the design, challenge assumptions with evidence, implement, verify, and
 deliver. Fix nearby reliability, usability, and maintenance problems when
 they affect that outcome. Keep changes reviewable and explain consequential
 decisions, observed results, and remaining uncertainty. Ask only about a real
 trade-off between outcomes, an irreversible choice outside the request, or
-access only the owner can provide.
+access only the human can provide (a sign-in, a passkey, a 2FA code).
 
-- Chrome is the default browser for new work. As of 2026-11-28 the owner's
-  work focuses on Chrome, and Edge and Firefox are out of scope until the owner
-  brings them back. They stay shipped and supported: design, build and verify a
+- Chrome is the default browser for new work. As of 2026-11-28 the work
+  focuses on Chrome, and Edge and Firefox are out of scope until a task brings
+  them back. They stay shipped and supported: design, build and verify a
   change in Chrome unless the task names Edge or Firefox, and leave their code,
   `build:firefox`, smoke scripts, store workflows and credentials in place.
   Keep CI's Firefox build and `firefox-fixtures` job green. Edge ships the
@@ -28,7 +28,12 @@ access only the owner can provide.
   `~/Library/Caches/ms-playwright`.
 - Read [Development](README.md#development) and the [policy](docs/boundary-rules.md)
   before changing capture, parsing, download behaviour or user-facing text.
-  `docs/boundary-rules.md` is the owner's policy and overrides other docs.
+  `docs/boundary-rules.md` is the product policy, last changed on 2026-11-23
+  (`85801a7`). Its section "How the code enforces it" names the code, the
+  tests under `packages/extension/tests/unit/policy/` and the
+  `store-publish lint` that check each rule. When another document says
+  something else, compare the dates with `git log` and bring the older text in
+  line or ask about the trade-off.
   Verify the actual user entry points with synthetic or owned media and
   document how to rerun the check and why the design works.
 - User-facing text has one home per kind. `JobError` failures: core
@@ -39,10 +44,10 @@ access only the owner can provide.
   files: plain words, what the user can do, codes only under Technical
   details, and never a pointer to a site's own buttons.
 - Work in the existing checkout and preserve unrelated changes. Follow the
-  owner's delivery instructions for the task. Store publication requires its
-  own authorization.
+  task's delivery instructions. A store submission publishes outside
+  github.com/ANcpLua, so it waits for the human's go for that release.
 - Check recorded credential expiry dates and known release blockers. For
-  authorized release or credential work, follow [Publishing maintenance](README.md#publishing-maintenance)
+  release or credential work, follow [Publishing maintenance](README.md#publishing-maintenance)
   and [Releasing](README.md#releasing). Report each store's result separately.
   Keep store IDs and version paths in `store.config.json` and workflow inputs
   in `.github/workflows/`. Regenerate the README store table when its source changes.
