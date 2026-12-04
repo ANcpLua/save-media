@@ -15,7 +15,7 @@ declare const __STORE_BUILD__: boolean;
 // package makes no check of the addresses such a page declares or its players
 // hold (onStoreExcludedSite, applied in background/index.ts). The opt-in
 // Local downloader is not gated by site: it hands any page to the user's own
-// yt-dlp, in store packages too (docs/boundary-rules.md, open owner decision).
+// yt-dlp, in store packages too (docs/boundary-rules.md, open decision for Alexander).
 export const SITE_RESOLVERS: readonly SiteResolver[] = __STORE_BUILD__
   ? [twitterResolver, instagramResolver]
   : [twitterResolver, instagramResolver, youtubeResolver];

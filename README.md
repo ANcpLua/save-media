@@ -16,7 +16,7 @@ account and no server. Chrome comes first; Edge ships the same build, and the
 Firefox build is kept compiling.
 
 What savemedia does and does not do is in
-[`docs/boundary-rules.md`](docs/boundary-rules.md), the owner's policy. It
+[`docs/boundary-rules.md`](docs/boundary-rules.md), the maintainer's policy. It
 overrides every other document here; read it before changing capture,
 parsing, download behaviour or user-facing text. What is supported in detail
 is in [`docs/design.md`](docs/design.md). The privacy policy is
@@ -175,7 +175,7 @@ or reuse an existing version blindly.
 - If a submission is in review, wait for its decision. Cancel it only when
   intentionally replacing that submission, not as an automatic retry.
 
-On the owner's machine, `~/.config/vitals/edge-publish status` checks the local
+With Vitals installed, `~/.config/vitals/edge-publish status` checks the local
 Edge credentials and `~/.config/vitals/edge-publish publish` submits the existing
 draft. Run the helper from the intended repository root; it reads that repo's
 product ID from `store.config.json`.
@@ -187,8 +187,8 @@ store outages, review locks, and dashboard requirements can still interrupt a ru
 
 ### Publishing maintenance
 
-Routine maintenance and the necessary follow-through are part of the user's
-standing authorization. Carry out the next clear step, verify its result,
+Routine maintenance and the necessary follow-through are part of the
+maintainer's standing authorization. Carry out the next clear step, verify its result,
 and report what changed. Do not stop to ask whether to check status, fix a
 known workflow failure, fill a field from verified repository facts, sync a
 renewed credential, or finish an already requested submission.
@@ -212,7 +212,7 @@ renewed credential, or finish an already requested submission.
   Investigate a rejection and implement the justified fix before resubmitting
   within the authorized release. Publish completion still requires evidence
   for each store separately.
-- Remind the user when a deadline is approaching or a blocker needs their
+- Remind the maintainer when a deadline is approaching or a blocker needs their
   action. Include the store, due date or review state, work already completed,
   and the exact remaining action. Repeat only for a meaningful change or an
   approaching deadline. If login, MFA, access, or an unknown required fact
@@ -244,7 +244,7 @@ Store review traps, each one has already cost a rejection or a takedown:
 - No platform or brand names in the extension name, listing, screenshots,
   README, commit messages or tests. Say "direct MP4", "plain HLS VOD", "DASH".
 - None of the three words `store-publish lint` forbids (they name ways around
-  a protection), not even in a negation. The owner's policy sentence in
+  a protection), not even in a negation. The policy sentence in
   `docs/boundary-rules.md` is the one place that uses one of them; the listing
   and this file do not.
 - No "any site" and no "all videos". Say what the extension does.
@@ -292,7 +292,7 @@ would otherwise run on Node wherever Node is installed, as on CI runners.
   extension typechecks.
 - `packages/extension`: the MV3 extension. `src/background` (capture, router,
   download-best, the observer of savemedia's own requests), `src/content`
-  (page bridge, and three site readers that are an open owner decision, see
+  (page bridge, and three site readers that are an open maintainer decision, see
   the policy; store packages carry two of them), `src/selection` (the one main-video selector), `src/engine`
   (in-browser download, remux, sinks), `src/native` (local downloader client),
   `src/popup` (React and Tailwind), `src/ui` (the text catalogues),

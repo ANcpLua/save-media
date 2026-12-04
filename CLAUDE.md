@@ -1,13 +1,13 @@
 # Repository ownership
 
-The human supplies product outcomes, feedback, and evidence from real use.
+Alexander supplies product outcomes, feedback, and evidence from real use.
 Agents share ownership of delivery. Investigate the code and running product,
 choose the design, challenge assumptions with evidence, implement, verify, and
 deliver. Fix nearby reliability, usability, and maintenance problems when
 they affect that outcome. Keep changes reviewable and explain consequential
 decisions, observed results, and remaining uncertainty. Ask only about a real
 trade-off between outcomes, an irreversible choice outside the request, or
-access only the human can provide (a sign-in, a passkey, a 2FA code).
+access only Alexander can provide (a sign-in, a passkey, a 2FA code).
 
 - Chrome is the default browser for new work. As of 2026-11-28 the work
   focuses on Chrome, and Edge and Firefox are out of scope until a task brings
@@ -45,7 +45,7 @@ access only the human can provide (a sign-in, a passkey, a 2FA code).
   details, and never a pointer to a site's own buttons.
 - Work in the existing checkout and preserve unrelated changes. Follow the
   task's delivery instructions. A store submission publishes outside
-  github.com/ANcpLua, so it waits for the human's go for that release.
+  github.com/ANcpLua, so it waits for Alexander's go for that release.
 - Check recorded credential expiry dates and known release blockers. For
   release or credential work, follow [Publishing maintenance](README.md#publishing-maintenance)
   and [Releasing](README.md#releasing). Report each store's result separately.
